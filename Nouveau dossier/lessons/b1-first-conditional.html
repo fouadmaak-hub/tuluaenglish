@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Conditional — TULUA English with Prof. FOUAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --bg: #f8f9fc;
+            --card: #fff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --error: #ef4444;
+            --error-bg: #fee2e2;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span { color: var(--primary); }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+        .breadcrumb {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 24px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .lesson-header {
+            max-width: 900px;
+            margin: 20px auto 0;
+            padding: 0 24px;
+        }
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .lesson-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .lesson-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+        }
+        .section-heading {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-heading .icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .explanation-box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+        .explanation-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .exp-number {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .explanation-box p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .explanation-box strong { color: var(--primary); }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .example-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .example-en {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .example-context {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .exercises-container {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .exercise-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .exercise-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .exercise-q {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .exercise-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .option-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: rgba(233,69,96,0.04);
+        }
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #065f46;
+        }
+        .option-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+        .option-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+        .feedback.wrong {
+            background: var(--error-bg);
+            color: #7f1d1d;
+        }
+        .score-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 32px;
+            text-align: center;
+            color: #fff;
+        }
+        .score-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .score-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .score-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+        .lesson-nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .nav-btn-prev {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .nav-btn-prev:hover { border-color: var(--primary); }
+        .nav-btn-next {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .nav-btn-next:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            .lesson-header h1 { font-size: 24px; }
+            .examples-grid { grid-template-columns: 1fr; }
+            .exercise-options { flex-direction: column; }
+            .option-btn { width: 100%; text-align: left; }
+            .lesson-nav { flex-direction: column; }
+            .nav-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">📚 <span>TULUA</span> English with Prof. FOUAD</div>
+            <div class="header-actions">
+                <a href="../grammar.html" class="btn btn-ghost">← Grammar</a>
+                <a href="../level-test.html" class="btn btn-primary">🎯 Level Test</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> › <a href="../grammar.html">Grammar</a> › <span>First Conditional</span>
+    </div>
+
+    <div class="lesson-header">
+        <div class="level-badge" style="background: #3b82f6;">🎲 B1 Level</div>
+        <h1>First Conditional</h1>
+        <p>Learn with clear explanations, real examples, and interactive exercises.</p>
+    </div>
+
+    <div class="content">
+        <div class="section-heading">
+            <div class="icon" style="background: #dbeafe;">📖</div>
+            Explanation
+        </div>
+        
+        <div class="explanation-box">
+            <h3><span class="exp-number">1</span> What is the First Conditional?</h3>
+            <p>We use the First Conditional to talk about <strong>real possibilities</strong> in the future. The condition is likely to happen.<br><br><strong>If</strong> + present simple, <strong>will</strong> + base verb<br><br>If it <strong>rains</strong>, I <strong>will stay</strong> home.<br>If I <strong>pass</strong> the exam, I <strong>will celebrate</strong>.</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">2</span> Form</h3>
+            <p><strong>If clause</strong> (condition): If + present simple<br><strong>Main clause</strong> (result): will + base verb<br><br>The order can change:<br>If you study hard, you <strong>will pass</strong>.<br>You <strong>will pass</strong> if you study hard. (no comma needed)</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">3</span> Other Modal Verbs</h3>
+            <p>Instead of <strong>will</strong>, we can use other modals:<br><br><strong>may/might</strong> = possibility: If you ask him, he <strong>might help</strong> you.<br><strong>can</strong> = ability/permission: If you finish early, you <strong>can leave</strong>.<br><strong>should</strong> = advice: If you feel sick, you <strong>should see</strong> a doctor.</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">4</span> Important: No Future in If-Clause</h3>
+            <p>We do NOT use 'will' in the if-clause:<br>❌ If it <strong>will rain</strong>, I will stay home.<br>✅ If it <strong>rains</strong>, I will stay home.</p>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #d1fae5;">💡</div>
+            Examples
+        </div>
+        <div class="examples-grid">
+            
+        <div class="example-card">
+            <div class="example-en">If I have time, I will call you.</div>
+            <div class="example-context">Real possibility</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">She will be happy if you come.</div>
+            <div class="example-context">Result first</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">If it snows, the school will close.</div>
+            <div class="example-context">Cause and effect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">If you don't study, you might fail.</div>
+            <div class="example-context">With might</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">I can help you if you need it.</div>
+            <div class="example-context">With can</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">If he arrives late, tell him to see me.</div>
+            <div class="example-context">Imperative result</div>
+        </div>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #fce7f3;">✏️</div>
+            Exercises
+        </div>
+        <div class="exercises-container">
+            
+        <div class="exercise-item" id="ex-b1-first-conditional-0">
+            <div class="exercise-q"><span class="q-num">1</span> If it _____ (rain), I _____ (stay) home.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 0, 'rains / will stay', this, 'rains / will stay')">rains / will stay</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 0, 'rains / will stay', this, 'will rain / will stay')">will rain / will stay</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 0, 'rains / will stay', this, 'rains / stay')">rains / stay</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 0, 'rains / will stay', this, 'will rain / stay')">will rain / stay</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-0"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-first-conditional-1">
+            <div class="exercise-q"><span class="q-num">2</span> If she _____ (study) hard, she _____ (pass) the exam.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 1, 'studies / will pass', this, 'studies / will pass')">studies / will pass</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 1, 'studies / will pass', this, 'will study / will pass')">will study / will pass</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 1, 'studies / will pass', this, 'studies / passes')">studies / passes</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 1, 'studies / will pass', this, 'will study / passes')">will study / passes</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-1"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-first-conditional-2">
+            <div class="exercise-q"><span class="q-num">3</span> I _____ (help) you if you _____ (need) it.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 2, 'will help / need', this, 'will help / need')">will help / need</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 2, 'will help / need', this, 'help / will need')">help / will need</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 2, 'will help / need', this, 'will help / will need')">will help / will need</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 2, 'will help / need', this, 'help / need')">help / need</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-2"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-first-conditional-3">
+            <div class="exercise-q"><span class="q-num">4</span> Choose the correct sentence:</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 3, 'If you eat too much, you will feel sick.', this, 'If you will eat too much, you will feel sick.')">If you will eat too much, you will feel sick.</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 3, 'If you eat too much, you will feel sick.', this, 'If you eat too much, you will feel sick.')">If you eat too much, you will feel sick.</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 3, 'If you eat too much, you will feel sick.', this, 'If you eat too much, you feel sick.')">If you eat too much, you feel sick.</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 3, 'If you eat too much, you will feel sick.', this, 'If you will eat too much, you feel sick.')">If you will eat too much, you feel sick.</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-3"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-first-conditional-4">
+            <div class="exercise-q"><span class="q-num">5</span> If he _____ (not/hurry), he _____ (miss) the bus.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 4, 'doesn\'t hurry / will miss', this, 'not hurry / will miss')">not hurry / will miss</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 4, 'doesn\'t hurry / will miss', this, 'doesn\'t hurry / will miss')">doesn't hurry / will miss</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 4, 'doesn\'t hurry / will miss', this, 'don\'t hurry / misses')">don't hurry / misses</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 4, 'doesn\'t hurry / will miss', this, 'doesn\'t hurry / misses')">doesn't hurry / misses</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-4"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-first-conditional-5">
+            <div class="exercise-q"><span class="q-num">6</span> If you finish early, you _____ (can / leave).</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 5, 'can leave', this, 'will can leave')">will can leave</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 5, 'can leave', this, 'can leave')">can leave</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 5, 'can leave', this, 'can to leave')">can to leave</button><button class="option-btn" onclick="checkAnswer('b1-first-conditional', 5, 'can leave', this, 'could leave')">could leave</button></div>
+            <div class="feedback" id="fb-b1-first-conditional-5"></div>
+        </div>
+            <div class="score-box" id="scoreBox-b1-first-conditional" style="display:none;">
+                <h3>Your Score</h3>
+                <div class="score-value" id="scoreValue-b1-first-conditional">0/0</div>
+                <div class="score-label">Keep practicing to improve!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lesson-nav">
+        <a href="b1-present-perfect.html" class="nav-btn nav-btn-prev">← Present Perfect Simple</a>
+        <a href="b1-passive.html" class="nav-btn nav-btn-next">Passive Voice (Present & Past) →</a>
+    </div>
+
+    <footer>
+        <p>© 2026 TULUA English with Prof. FOUAD — First Conditional</p>
+        <p style="margin-top:8px; font-size:12px;">Master English grammar step by step</p>
+    </footer>
+
+    <script>
+        var scores = {};
+        var totalQuestions = 6;
+
+        function checkAnswer(lessonId, qIndex, correctAnswer, btnElement, selectedAnswer) {
+            var feedbackEl = document.getElementById('fb-' + lessonId + '-' + qIndex);
+            var itemEl = document.getElementById('ex-' + lessonId + '-' + qIndex);
+            var allBtns = itemEl.querySelectorAll('.option-btn');
+
+            allBtns.forEach(function(b) { b.classList.add('disabled'); });
+
+            if (selectedAnswer === correctAnswer) {
+                btnElement.classList.add('correct');
+                feedbackEl.textContent = '✓ Correct! Well done.';
+                feedbackEl.className = 'feedback show correct';
+                scores[qIndex] = 1;
+            } else {
+                btnElement.classList.add('wrong');
+                feedbackEl.textContent = '✗ Not quite. The correct answer is: ' + correctAnswer;
+                feedbackEl.className = 'feedback show wrong';
+                scores[qIndex] = 0;
+            }
+
+            var correctCount = 0;
+            for (var key in scores) { if (scores[key] === 1) correctCount++; }
+            var scoreBox = document.getElementById('scoreBox-' + lessonId);
+            var scoreValue = document.getElementById('scoreValue-' + lessonId);
+            scoreBox.style.display = 'block';
+            scoreValue.textContent = correctCount + '/' + totalQuestions;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar by Level — TULUA English with Prof. FOUAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --bg: #f8f9fc;
+            --card: #fff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 30px; }
+        nav a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: #fff; }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(233,69,96,0.4);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            padding: 60px 24px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(233,69,96,0.08) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Section */
+        .section { max-width: 1200px; margin: 0 auto; padding: 50px 24px; }
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        /* Level Selector Tabs */
+        .level-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .level-tab {
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+        .level-tab:hover { border-color: var(--primary); color: var(--primary); }
+        .level-tab.active { 
+            background: var(--primary); 
+            color: #fff; 
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+
+        /* Topic Grid */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .topic-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .topic-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .topic-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .topic-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .topic-info p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        .topic-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        /* Level Section */
+        .level-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .level-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Level Header */
+        .level-header {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .level-badge-big {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .level-header-text h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .level-header-text p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            nav { display: none; }
+            .topic-grid { grid-template-columns: 1fr; }
+            .level-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">📚 <span>TULUA</span> English with Prof. FOUAD</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="grammar.html">Grammar</a>
+                <a href="level-test.html">Level Test</a>
+            </nav>
+            <div class="header-actions">
+                <a href="level-test.html" class="btn btn-primary">🎯 Level Test</a>
+                <a href="index.html" class="btn btn-ghost">← Home</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>📐 Grammar by <span>Level</span></h1>
+            <p>Structured grammar progression from beginner to advanced. Choose your level and start mastering English grammar.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="level-tabs">
+            <div class="level-tab active" onclick="showLevel('a1')" data-level="a1">🌱 A1 Beginner</div>
+            <div class="level-tab" onclick="showLevel('a2')" data-level="a2">🌿 A2 Elementary</div>
+            <div class="level-tab" onclick="showLevel('b1')" data-level="b1">🌳 B1 Pre-intermediate</div>
+            <div class="level-tab" onclick="showLevel('b2')" data-level="b2">🌲 B2 Upper-intermediate</div>
+            <div class="level-tab" onclick="showLevel('c1')" data-level="c1">🎓 C1 Advanced</div>
+            <div class="level-tab" onclick="showLevel('guides')" data-level="guides">📖 All Guides</div>
+        </div>
+
+        <!-- A1 Beginner -->
+        <div class="level-section active" id="level-a1">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #34d399, #10b981);">A1</div>
+                <div class="level-header-text">
+                    <h2>A1 Beginner</h2>
+                    <p>Foundational structures & guided practice for absolute beginners. Master the basics of English grammar.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('a1-verbs-to-be')">
+                    <div class="topic-icon" style="background:#ecfdf5;">🎯</div>
+                    <div class="topic-info">
+                        <h3>Verbs: To Be (am/is/are)</h3>
+                        <p>Learn how to use the most important verb in English. Positive, negative, and question forms.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Essential</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-articles')">
+                    <div class="topic-icon" style="background:#fef3c7;">📘</div>
+                    <div class="topic-info">
+                        <h3>Articles: A / An / The</h3>
+                        <p>When to use indefinite and definite articles with countable and uncountable nouns.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Beginner</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-present-simple')">
+                    <div class="topic-icon" style="background:#dbeafe;">⏰</div>
+                    <div class="topic-info">
+                        <h3>Present Simple</h3>
+                        <p>Daily routines, habits, and facts. Third person singular -s and spelling rules.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Tense</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-possessives')">
+                    <div class="topic-icon" style="background:#fce7f3;">👤</div>
+                    <div class="topic-info">
+                        <h3>Possessive Adjectives & Pronouns</h3>
+                        <p>My, your, his, her, its, our, their. Learn to show ownership in English.</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Structure</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-plurals')">
+                    <div class="topic-icon" style="background:#d1fae5;">🔢</div>
+                    <div class="topic-info">
+                        <h3>Plural Nouns</h3>
+                        <p>Regular plurals (-s, -es, -ies) and common irregular plurals (children, men, women, etc.).</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Nouns</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-prepositions-place')">
+                    <div class="topic-icon" style="background:#ede9fe;">📍</div>
+                    <div class="topic-info">
+                        <h3>Prepositions of Place</h3>
+                        <p>In, on, at, under, behind, next to, between. Describe where things are located.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Prepositions</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-demonstratives')">
+                    <div class="topic-icon" style="background:#fee2e2;">👆</div>
+                    <div class="topic-info">
+                        <h3>Demonstratives: This / That / These / Those</h3>
+                        <p>Point to objects near and far. Singular and plural forms with clear examples.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Structure</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a1-questions')">
+                    <div class="topic-icon" style="background:#fef3c7;">❓</div>
+                    <div class="topic-info">
+                        <h3>Basic Questions (Wh- & Yes/No)</h3>
+                        <p>Form questions with What, Where, When, Who, Why, How. Word order and auxiliaries.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Questions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A2 Elementary -->
+        <div class="level-section" id="level-a2">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">A2</div>
+                <div class="level-header-text">
+                    <h2>A2 Elementary</h2>
+                    <p>Elementary grammar with real-world examples. Build confidence with past tenses and comparatives.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('a2-past-simple')">
+                    <div class="topic-icon" style="background:#fef3c7;">⏪</div>
+                    <div class="topic-info">
+                        <h3>Past Simple (Regular & Irregular)</h3>
+                        <p>Talk about completed actions in the past. Regular -ed rules and common irregular verbs list.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Tense</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-present-continuous')">
+                    <div class="topic-icon" style="background:#dbeafe;">🔄</div>
+                    <div class="topic-info">
+                        <h3>Present Continuous</h3>
+                        <p>Actions happening right now. Form with am/is/are + verb-ing. Spelling rules for -ing.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Tense</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-going-to')">
+                    <div class="topic-icon" style="background:#d1fae5;">🔮</div>
+                    <div class="topic-info">
+                        <h3>Going to (Future Plans)</h3>
+                        <p>Express intentions and predictions. I'm going to + base verb for planned future actions.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Future</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-comparatives')">
+                    <div class="topic-icon" style="background:#fce7f3;">⚖️</div>
+                    <div class="topic-info">
+                        <h3>Comparative & Superlative Adjectives</h3>
+                        <p>Bigger, more beautiful, the best. Short vs. long adjective rules and irregular forms.</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Adjectives</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-countable')">
+                    <div class="topic-icon" style="background:#ede9fe;">🔢</div>
+                    <div class="topic-info">
+                        <h3>Countable & Uncountable Nouns</h3>
+                        <p>Some/any, much/many, a little/a few. Quantifiers for different noun types.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Nouns</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-adverbs')">
+                    <div class="topic-icon" style="background:#fee2e2;">🏃</div>
+                    <div class="topic-info">
+                        <h3>Adverbs of Frequency</h3>
+                        <p>Always, usually, sometimes, never. Position in sentences and word order rules.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Adverbs</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-object-pronouns')">
+                    <div class="topic-icon" style="background:#ecfdf5;">👥</div>
+                    <div class="topic-info">
+                        <h3>Object Pronouns</h3>
+                        <p>Me, you, him, her, it, us, them. When and how to use object pronouns correctly.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Pronouns</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('a2-imperatives')">
+                    <div class="topic-icon" style="background:#fef3c7;">📢</div>
+                    <div class="topic-info">
+                        <h3>Imperatives & Instructions</h3>
+                        <p>Give commands, instructions, and directions. Open, close, turn left, don't touch.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Functions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B1 Pre-intermediate -->
+        <div class="level-section" id="level-b1">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">B1</div>
+                <div class="level-header-text">
+                    <h2>B1 Pre-intermediate</h2>
+                    <p>Pre-intermediate structures & exercises. Master conditionals, passives, and reported speech.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('b1-present-perfect')">
+                    <div class="topic-icon" style="background:#dbeafe;">✅</div>
+                    <div class="topic-info">
+                        <h3>Present Perfect Simple</h3>
+                        <p>Life experiences, unfinished time, for/since. Have/has + past participle with irregular verbs.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Tense</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-first-conditional')">
+                    <div class="topic-icon" style="background:#d1fae5;">🎲</div>
+                    <div class="topic-info">
+                        <h3>First Conditional</h3>
+                        <p>If + present simple, will + base verb. Real possibilities and future consequences.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Conditional</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-passive')">
+                    <div class="topic-icon" style="background:#fce7f3;">🔄</div>
+                    <div class="topic-info">
+                        <h3>Passive Voice (Present & Past)</h3>
+                        <p>Be + past participle. When and how to use the passive in different tenses.</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Voice</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-used-to')">
+                    <div class="topic-icon" style="background:#fef3c7;">⏳</div>
+                    <div class="topic-info">
+                        <h3>Used to / Would</h3>
+                        <p>Past habits and states that are no longer true. Differences between used to and would.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Past</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-modals')">
+                    <div class="topic-icon" style="background:#ede9fe;">🔐</div>
+                    <div class="topic-info">
+                        <h3>Modal Verbs (can, could, may, might, must)</h3>
+                        <p>Ability, permission, possibility, obligation, and deduction with modal verbs.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Modals</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-reported-speech')">
+                    <div class="topic-icon" style="background:#fee2e2;">💬</div>
+                    <div class="topic-info">
+                        <h3>Reported Speech (Statements)</h3>
+                        <p>He said that... Backshifting tenses and changing pronouns, time expressions, and places.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Indirect</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-relative-clauses')">
+                    <div class="topic-icon" style="background:#ecfdf5;">🔗</div>
+                    <div class="topic-info">
+                        <h3>Relative Clauses (who, which, that)</h3>
+                        <p>Defining relative clauses. Use who for people, which for things, that for both.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Clauses</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b1-gerunds')">
+                    <div class="topic-icon" style="background:#fef3c7;">🏃</div>
+                    <div class="topic-info">
+                        <h3>Gerunds & Infinitives</h3>
+                        <p>Verbs followed by -ing (enjoy swimming) or to + base verb (want to swim).</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Verbs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2 Upper-intermediate -->
+        <div class="level-section" id="level-b2">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #f472b6, #ec4899);">B2</div>
+                <div class="level-header-text">
+                    <h2>B2 Upper-intermediate</h2>
+                    <p>Upper-intermediate grammar in depth. Complex structures for fluent, natural communication.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('b2-second-conditional')">
+                    <div class="topic-icon" style="background:#fce7f3;">🌈</div>
+                    <div class="topic-info">
+                        <h3>Second & Third Conditionals</h3>
+                        <p>Unreal present/future (If I were rich...) and unreal past (If I had studied...).</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Conditional</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-present-perfect-continuous')">
+                    <div class="topic-icon" style="background:#dbeafe;">⏱️</div>
+                    <div class="topic-info">
+                        <h3>Present Perfect Continuous</h3>
+                        <p>Have been + verb-ing. Actions that started in the past and continue to now.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Tense</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-passive-advanced')">
+                    <div class="topic-icon" style="background:#d1fae5;">🔄</div>
+                    <div class="topic-info">
+                        <h3>Passive Voice (All Tenses)</h3>
+                        <p>Passive in present perfect, past perfect, future, and modal passives.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Voice</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-wishes')">
+                    <div class="topic-icon" style="background:#fef3c7;">✨</div>
+                    <div class="topic-info">
+                        <h3>Wishes & Regrets (I wish / If only)</h3>
+                        <p>I wish I knew... / If only I had... Expressing wishes about present and past.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Subjunctive</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-causative')">
+                    <div class="topic-icon" style="background:#ede9fe;">🔧</div>
+                    <div class="topic-info">
+                        <h3>Causative (have/get something done)</h3>
+                        <p>I had my hair cut. When someone else does something for you.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Structure</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-inversion')">
+                    <div class="topic-icon" style="background:#fee2e2;">↩️</div>
+                    <div class="topic-info">
+                        <h3>Inversion after Negative Adverbials</h3>
+                        <p>Never have I seen... / Rarely does he... Formal inversion structures.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Advanced</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-ellipsis')">
+                    <div class="topic-icon" style="background:#ecfdf5;">✂️</div>
+                    <div class="topic-info">
+                        <h3>Ellipsis & Substitution</h3>
+                        <p>Avoiding repetition with so, neither, auxiliary verbs, and one/ones.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Style</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('b2-mixed-conditionals')">
+                    <div class="topic-icon" style="background:#fef3c7;">🔄</div>
+                    <div class="topic-info">
+                        <h3>Mixed Conditionals</h3>
+                        <p>If I had studied harder (past), I would have a better job now (present).</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Conditional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- C1 Advanced -->
+        <div class="level-section" id="level-c1">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #a78bfa, #8b5cf6);">C1</div>
+                <div class="level-header-text">
+                    <h2>C1 Advanced</h2>
+                    <p>Advanced structures for fluent accuracy. Nuanced grammar for sophisticated communication.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('c1-subjunctive')">
+                    <div class="topic-icon" style="background:#ede9fe;">📜</div>
+                    <div class="topic-info">
+                        <h3>Subjunctive Mood</h3>
+                        <p>It is essential that he be... / I suggest that she go... Formal subjunctive forms.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Formal</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-participle-clauses')">
+                    <div class="topic-icon" style="background:#dbeafe;">✂️</div>
+                    <div class="topic-info">
+                        <h3>Participle Clauses</h3>
+                        <p>Walking down the street, I saw... Having finished, she left... Reduced adverbial clauses.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Clauses</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-emphasis')">
+                    <div class="topic-icon" style="background:#d1fae5;">❗</div>
+                    <div class="topic-info">
+                        <h3>Cleft Sentences & Emphasis</h3>
+                        <p>It was John who... / What I need is... Emphatic structures for focus and style.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Emphasis</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-modals-past')">
+                    <div class="topic-icon" style="background:#fce7f3;">🔐</div>
+                    <div class="topic-info">
+                        <h3>Modal Verbs in the Past</h3>
+                        <p>Must have done, can't have done, could have done, should have done. Deduction and regret.</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Modals</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-hope-wish')">
+                    <div class="topic-icon" style="background:#fef3c7;">🙏</div>
+                    <div class="topic-info">
+                        <h3>Hope vs. Wish vs. Expect</h3>
+                        <p>Fine distinctions between hope (possible), wish (unreal), and expect (likely).</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Nuances</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-hedging')">
+                    <div class="topic-icon" style="background:#fee2e2;">🛡️</div>
+                    <div class="topic-info">
+                        <h3>Hedging & Tentative Language</h3>
+                        <p>It seems that... / It could be argued that... Softening statements in academic writing.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Academic</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-discourse-markers')">
+                    <div class="topic-icon" style="background:#ecfdf5;">🔗</div>
+                    <div class="topic-info">
+                        <h3>Advanced Discourse Markers</h3>
+                        <p>Notwithstanding, albeit, hence, thus. Formal connectors for sophisticated writing.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Cohesion</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('c1-inversion-advanced')">
+                    <div class="topic-icon" style="background:#fef3c7;">↩️</div>
+                    <div class="topic-info">
+                        <h3>Advanced Inversion</h3>
+                        <p>Were I to know... / Had I known... / Should you need... Formal conditional inversion.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Advanced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Guides -->
+        <div class="level-section" id="level-guides">
+            <div class="level-header">
+                <div class="level-badge-big" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">📖</div>
+                <div class="level-header-text">
+                    <h2>Grammar Guides</h2>
+                    <p>Searchable reference across every level. Quick lookup for any grammar point.</p>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="openTopic('guide-tenses-overview')">
+                    <div class="topic-icon" style="background:#dbeafe;">⏰</div>
+                    <div class="topic-info">
+                        <h3>English Tenses Overview</h3>
+                        <p>Complete chart of all 12 tenses with timelines, forms, and usage examples.</p>
+                        <span class="topic-tag" style="background:#dbeafe; color:#1e3a5f;">Reference</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('guide-irregular-verbs')">
+                    <div class="topic-icon" style="background:#fef3c7;">📋</div>
+                    <div class="topic-info">
+                        <h3>Irregular Verbs List</h3>
+                        <p>Complete A-Z list of irregular verbs with base, past simple, and past participle forms.</p>
+                        <span class="topic-tag" style="background:#fef9c3; color:#713f12;">Reference</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('guide-conditionals-summary')">
+                    <div class="topic-icon" style="background:#d1fae5;">🎲</div>
+                    <div class="topic-info">
+                        <h3>Conditionals Summary (0, 1, 2, 3, Mixed)</h3>
+                        <p>All conditional types in one place with clear examples and usage contexts.</p>
+                        <span class="topic-tag" style="background:#d1fae5; color:#065f46;">Reference</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('guide-reporting-verbs')">
+                    <div class="topic-icon" style="background:#fce7f3;">💬</div>
+                    <div class="topic-info">
+                        <h3>Reporting Verbs Patterns</h3>
+                        <p>Agree to do, suggest doing, insist that... Patterns for reported speech and academic writing.</p>
+                        <span class="topic-tag" style="background:#fce7f3; color:#831843;">Reference</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('guide-word-order')">
+                    <div class="topic-icon" style="background:#ede9fe;">📐</div>
+                    <div class="topic-info">
+                        <h3>English Word Order Rules</h3>
+                        <p>Subject-verb-object, adverb placement, question formation, and inversion rules.</p>
+                        <span class="topic-tag" style="background:#ede9fe; color:#4c1d95;">Reference</span>
+                    </div>
+                </div>
+                <div class="topic-card" onclick="openTopic('guide-common-errors')">
+                    <div class="topic-icon" style="background:#fee2e2;">⚠️</div>
+                    <div class="topic-info">
+                        <h3>Common Errors by Level</h3>
+                        <p>Typical mistakes Arabic and French speakers make at each CEFR level with corrections.</p>
+                        <span class="topic-tag" style="background:#fee2e2; color:#7f1d1d;">Reference</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 TULUA English with Prof. FOUAD — Grammar by Level</p>
+        <p style="margin-top:8px; font-size:12px;">Built for students from A1 to C2</p>
+    </footer>
+
+    <script>
+        function showLevel(level) {
+            // Update tabs
+            document.querySelectorAll('.level-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.level === level);
+            });
+            // Update sections
+            document.querySelectorAll('.level-section').forEach(section => {
+                section.classList.toggle('active', section.id === 'level-' + level);
+            });
+        }
+
+        function openTopic(topicId) {
+            window.location.href = 'lessons/' + topicId + '.html';
+        }
+    </script>
+</body>
+</html>

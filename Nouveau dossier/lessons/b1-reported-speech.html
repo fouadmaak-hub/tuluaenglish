@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Speech (Statements) — TULUA English with Prof. FOUAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --bg: #f8f9fc;
+            --card: #fff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --error: #ef4444;
+            --error-bg: #fee2e2;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span { color: var(--primary); }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+        .breadcrumb {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 24px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .lesson-header {
+            max-width: 900px;
+            margin: 20px auto 0;
+            padding: 0 24px;
+        }
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .lesson-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .lesson-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+        }
+        .section-heading {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-heading .icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .explanation-box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+        .explanation-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .exp-number {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .explanation-box p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .explanation-box strong { color: var(--primary); }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .example-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .example-en {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .example-context {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .exercises-container {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .exercise-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .exercise-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .exercise-q {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .exercise-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .option-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: rgba(233,69,96,0.04);
+        }
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #065f46;
+        }
+        .option-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+        .option-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+        .feedback.wrong {
+            background: var(--error-bg);
+            color: #7f1d1d;
+        }
+        .score-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 32px;
+            text-align: center;
+            color: #fff;
+        }
+        .score-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .score-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .score-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+        .lesson-nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .nav-btn-prev {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .nav-btn-prev:hover { border-color: var(--primary); }
+        .nav-btn-next {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .nav-btn-next:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            .lesson-header h1 { font-size: 24px; }
+            .examples-grid { grid-template-columns: 1fr; }
+            .exercise-options { flex-direction: column; }
+            .option-btn { width: 100%; text-align: left; }
+            .lesson-nav { flex-direction: column; }
+            .nav-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">📚 <span>TULUA</span> English with Prof. FOUAD</div>
+            <div class="header-actions">
+                <a href="../grammar.html" class="btn btn-ghost">← Grammar</a>
+                <a href="../level-test.html" class="btn btn-primary">🎯 Level Test</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> › <a href="../grammar.html">Grammar</a> › <span>Reported Speech (Statements)</span>
+    </div>
+
+    <div class="lesson-header">
+        <div class="level-badge" style="background: #3b82f6;">💬 B1 Level</div>
+        <h1>Reported Speech (Statements)</h1>
+        <p>Learn with clear explanations, real examples, and interactive exercises.</p>
+    </div>
+
+    <div class="content">
+        <div class="section-heading">
+            <div class="icon" style="background: #dbeafe;">📖</div>
+            Explanation
+        </div>
+        
+        <div class="explanation-box">
+            <h3><span class="exp-number">1</span> What is Reported Speech?</h3>
+            <p>Reported speech (indirect speech) is how we report what someone said without using their exact words.<br><br>Direct: 'I <strong>am</strong> tired,' she said.<br>Reported: She said (that) she <strong>was</strong> tired.</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">2</span> Tense Changes (Backshifting)</h3>
+            <p>When the reporting verb is in the past (said, told), we usually change the tense:<br><br>Present Simple → Past Simple<br>'I <strong>live</strong> here' → He said he <strong>lived</strong> there.<br><br>Present Continuous → Past Continuous<br>'I <strong>am working</strong>' → She said she <strong>was working</strong>.<br><br>Present Perfect → Past Perfect<br>'I <strong>have finished</strong>' → He said he <strong>had finished</strong>.<br><br>Past Simple → Past Perfect<br>'I <strong>saw</strong> him' → She said she <strong>had seen</strong> him.<br><br>Will → Would<br>'I <strong>will come</strong>' → He said he <strong>would come</strong>.</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">3</span> Other Changes</h3>
+            <p><strong>Pronouns:</strong> I → he/she, my → his/her<br><strong>Time expressions:</strong> today → that day, yesterday → the day before, tomorrow → the next day<br><strong>Place:</strong> here → there, this → that</p>
+        </div>
+        <div class="explanation-box">
+            <h3><span class="exp-number">4</span> Say vs. Tell</h3>
+            <p><strong>Say</strong> + something (no person needed)<br>She <strong>said</strong> (that) she was tired.<br><br><strong>Tell</strong> + person + something<br>She <strong>told me</strong> (that) she was tired.</p>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #d1fae5;">💡</div>
+            Examples
+        </div>
+        <div class="examples-grid">
+            
+        <div class="example-card">
+            <div class="example-en">'I am happy,' she said. → She said (that) she was happy.</div>
+            <div class="example-context">Present → Past</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">'I will call you,' he said. → He said (that) he would call me.</div>
+            <div class="example-context">Will → Would</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">'I have finished,' she said. → She said (that) she had finished.</div>
+            <div class="example-context">Present Perfect → Past Perfect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">'I saw him yesterday,' he said. → He said (that) he had seen him the day before.</div>
+            <div class="example-context">Past Simple → Past Perfect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">She told me that she was busy.</div>
+            <div class="example-context">Tell + person</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">He said he lived in Rabat.</div>
+            <div class="example-context">No 'that' needed</div>
+        </div>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #fce7f3;">✏️</div>
+            Exercises
+        </div>
+        <div class="exercises-container">
+            
+        <div class="exercise-item" id="ex-b1-reported-speech-0">
+            <div class="exercise-q"><span class="q-num">1</span> 'I am tired,' she said. → She said she _____ tired.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 0, 'was', this, 'is')">is</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 0, 'was', this, 'was')">was</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 0, 'was', this, 'were')">were</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 0, 'was', this, 'been')">been</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-0"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-reported-speech-1">
+            <div class="exercise-q"><span class="q-num">2</span> 'I will help you,' he said. → He said he _____ help me.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 1, 'would', this, 'will')">will</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 1, 'would', this, 'would')">would</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 1, 'would', this, 'can')">can</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 1, 'would', this, 'could')">could</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-1"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-reported-speech-2">
+            <div class="exercise-q"><span class="q-num">3</span> 'I have finished,' she said. → She said she _____ finished.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 2, 'had', this, 'has')">has</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 2, 'had', this, 'had')">had</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 2, 'had', this, 'have')">have</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 2, 'had', this, 'was')">was</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-2"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-reported-speech-3">
+            <div class="exercise-q"><span class="q-num">4</span> Change to reported speech: 'I live in Casablanca.'</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 3, 'He said he lived in Casablanca.', this, 'He said he lives in Casablanca.')">He said he lives in Casablanca.</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 3, 'He said he lived in Casablanca.', this, 'He said he lived in Casablanca.')">He said he lived in Casablanca.</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 3, 'He said he lived in Casablanca.', this, 'He said he is living in Casablanca.')">He said he is living in Casablanca.</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 3, 'He said he lived in Casablanca.', this, 'He said he was lived in Casablanca.')">He said he was lived in Casablanca.</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-3"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-reported-speech-4">
+            <div class="exercise-q"><span class="q-num">5</span> 'I saw him yesterday,' she said. → She said she _____ seen him _____.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 4, 'had / the day before', this, 'had / yesterday')">had / yesterday</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 4, 'had / the day before', this, 'had / the day before')">had / the day before</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 4, 'had / the day before', this, 'saw / yesterday')">saw / yesterday</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 4, 'had / the day before', this, 'has / the day before')">has / the day before</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-4"></div>
+        </div>
+        <div class="exercise-item" id="ex-b1-reported-speech-5">
+            <div class="exercise-q"><span class="q-num">6</span> She _____ me that she was busy.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 5, 'told', this, 'said')">said</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 5, 'told', this, 'told')">told</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 5, 'told', this, 'spoke')">spoke</button><button class="option-btn" onclick="checkAnswer('b1-reported-speech', 5, 'told', this, 'talked')">talked</button></div>
+            <div class="feedback" id="fb-b1-reported-speech-5"></div>
+        </div>
+            <div class="score-box" id="scoreBox-b1-reported-speech" style="display:none;">
+                <h3>Your Score</h3>
+                <div class="score-value" id="scoreValue-b1-reported-speech">0/0</div>
+                <div class="score-label">Keep practicing to improve!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lesson-nav">
+        <a href="b1-modals.html" class="nav-btn nav-btn-prev">← Modal Verbs (can, could, may, might, must)</a>
+        <a href="b1-relative-clauses.html" class="nav-btn nav-btn-next">Relative Clauses (who, which, that) →</a>
+    </div>
+
+    <footer>
+        <p>© 2026 TULUA English with Prof. FOUAD — Reported Speech (Statements)</p>
+        <p style="margin-top:8px; font-size:12px;">Master English grammar step by step</p>
+    </footer>
+
+    <script>
+        var scores = {};
+        var totalQuestions = 6;
+
+        function checkAnswer(lessonId, qIndex, correctAnswer, btnElement, selectedAnswer) {
+            var feedbackEl = document.getElementById('fb-' + lessonId + '-' + qIndex);
+            var itemEl = document.getElementById('ex-' + lessonId + '-' + qIndex);
+            var allBtns = itemEl.querySelectorAll('.option-btn');
+
+            allBtns.forEach(function(b) { b.classList.add('disabled'); });
+
+            if (selectedAnswer === correctAnswer) {
+                btnElement.classList.add('correct');
+                feedbackEl.textContent = '✓ Correct! Well done.';
+                feedbackEl.className = 'feedback show correct';
+                scores[qIndex] = 1;
+            } else {
+                btnElement.classList.add('wrong');
+                feedbackEl.textContent = '✗ Not quite. The correct answer is: ' + correctAnswer;
+                feedbackEl.className = 'feedback show wrong';
+                scores[qIndex] = 0;
+            }
+
+            var correctCount = 0;
+            for (var key in scores) { if (scores[key] === 1) correctCount++; }
+            var scoreBox = document.getElementById('scoreBox-' + lessonId);
+            var scoreValue = document.getElementById('scoreValue-' + lessonId);
+            scoreBox.style.display = 'block';
+            scoreValue.textContent = correctCount + '/' + totalQuestions;
+        }
+    </script>
+</body>
+</html>

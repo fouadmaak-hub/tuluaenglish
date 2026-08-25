@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Test — TULUA English with Prof. FOUAD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#e94560;--bg:#f8f9fc;--card:#fff;--text:#1a1a2e;--text-light:#6b7280;--border:#e5e7eb;--success:#10b981;--error:#ef4444}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.test-header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.test-header .logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.test-header .logo span{color:var(--primary)}
+.timer{background:rgba(255,255,255,0.1);padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.timer.warning{background:rgba(245,158,11,0.2);color:#fbbf24}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),#ff6b6b);transition:width 0.4s ease;z-index:51}
+.container{max-width:720px;margin:0 auto;padding:40px 24px}
+.reg-card{background:var(--card);border-radius:20px;padding:48px;box-shadow:0 4px 30px rgba(0,0,0,0.06);border:1px solid var(--border);animation:fadeInUp 0.6s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reg-card h1{font-size:32px;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
+.reg-card .subtitle{color:var(--text-light);margin-bottom:32px;font-size:15px}
+.badges{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+.badge{background:var(--bg);padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;color:var(--text-light)}
+.level-badges{display:flex;gap:8px;margin-bottom:32px}
+.level-badge{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700}
+.lb-a1{background:#d1fae5;color:#065f46}.lb-a2{background:#fef9c3;color:#713f12}
+.lb-b1{background:#dbeafe;color:#1e3a5f}.lb-b2{background:#fce7f3;color:#831843}
+.lb-c1{background:#ede9fe;color:#4c1d95}.lb-c2{background:#fee2e2;color:#7f1d1d}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.form-group input{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;transition:all 0.2s;outline:none;background:var(--card)}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(233,69,96,0.1)}
+.form-group .hint{font-size:12px;color:var(--text-light);margin-top:6px}
+.checkbox-group{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--bg);border-radius:12px;margin-bottom:24px;cursor:pointer;transition:all 0.2s;border:2px solid transparent}
+.checkbox-group:hover{border-color:var(--primary)}
+.checkbox-group input{width:20px;height:20px;accent-color:var(--primary);margin-top:2px;flex-shrink:0}
+.checkbox-group div{flex:1}
+.checkbox-group strong{font-size:14px;display:block;margin-bottom:2px}
+.checkbox-group span{font-size:13px;color:var(--text-light)}
+.btn{width:100%;padding:16px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff6b6b);color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.2s;box-shadow:0 6px 20px rgba(233,69,96,0.3)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(233,69,96,0.4)}
+.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.disclaimer{font-size:12px;color:var(--text-light);margin-top:20px;font-style:italic;text-align:center}
+.question-card{background:var(--card);border-radius:20px;padding:40px;box-shadow:0 4px 30px rgba(0,0,0,0.06);border:1px solid var(--border);animation:fadeInUp 0.4s ease;display:none}
+.question-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.question-number{font-size:13px;font-weight:600;color:var(--primary);background:rgba(233,69,96,0.08);padding:6px 14px;border-radius:100px}
+.question-level{font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px}
+.level-a1{background:#d1fae5;color:#065f46}.level-a2{background:#fef9c3;color:#713f12}
+.level-b1{background:#dbeafe;color:#1e3a5f}.level-b2{background:#fce7f3;color:#831843}
+.level-c1{background:#ede9fe;color:#4c1d95}.level-c2{background:#fee2e2;color:#7f1d1d}
+.passage-box{background:var(--bg);padding:24px;border-radius:12px;margin-bottom:28px;font-size:15px;line-height:1.7;border-left:4px solid var(--primary);color:var(--text)}
+.passage-box p{margin-bottom:12px}
+.passage-box p:last-child{margin-bottom:0}
+.question-text{font-size:18px;font-weight:600;margin-bottom:24px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:12px}
+.option{display:flex;align-items:center;gap:14px;padding:16px 20px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.2s;font-size:15px;background:var(--card)}
+.option:hover{border-color:var(--primary);background:rgba(233,69,96,0.02)}
+.option.selected{border-color:var(--primary);background:rgba(233,69,96,0.06)}
+.option-letter{width:32px;height:32px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--text-light);flex-shrink:0;transition:all 0.2s}
+.option.selected .option-letter{background:var(--primary);color:#fff}
+.nav-buttons{display:flex;gap:12px;margin-top:28px}
+.nav-buttons .btn{width:auto;flex:1}
+.btn-secondary{background:var(--bg);color:var(--text);box-shadow:none;border:2px solid var(--border)}
+.btn-secondary:hover{background:var(--border);box-shadow:none}
+.results-card{background:var(--card);border-radius:20px;padding:48px;box-shadow:0 4px 30px rgba(0,0,0,0.06);border:1px solid var(--border);display:none;text-align:center;animation:fadeInUp 0.6s ease}
+.result-badge{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:48px;font-weight:800;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.15)}
+.result-a1{background:linear-gradient(135deg,#34d399,#10b981)}.result-a2{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.result-b1{background:linear-gradient(135deg,#60a5fa,#3b82f6)}.result-b2{background:linear-gradient(135deg,#f472b6,#ec4899)}
+.result-c1{background:linear-gradient(135deg,#a78bfa,#8b5cf6)}.result-c2{background:linear-gradient(135deg,#f87171,#ef4444)}
+.results-card h2{font-size:28px;font-weight:800;margin-bottom:8px}
+.results-card .level-name{font-size:18px;color:var(--text-light);margin-bottom:24px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.stat-box{background:var(--bg);padding:20px;border-radius:12px}
+.stat-box .stat-value{font-size:28px;font-weight:800;color:var(--primary)}
+.stat-box .stat-label{font-size:12px;color:var(--text-light);margin-top:4px;font-weight:500}
+.breakdown{text-align:left;margin-top:32px}
+.breakdown h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.breakdown-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.breakdown-item:last-child{border-bottom:none}
+.breakdown-bar{width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.breakdown-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.review-section{text-align:left;margin-top:40px;border-top:2px solid var(--border);padding-top:32px}
+.review-section h3{font-size:18px;font-weight:700;margin-bottom:20px;text-align:center}
+.review-item{background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px;border-left:4px solid var(--border)}
+.review-item.correct{border-left-color:var(--success)}.review-item.wrong{border-left-color:var(--error)}
+.review-item .review-q{font-weight:600;margin-bottom:8px;font-size:14px}
+.review-item .review-ans{font-size:13px;color:var(--text-light);margin-bottom:6px}
+.review-item .review-ans strong{color:var(--text)}
+.review-item .review-expl{font-size:13px;color:var(--text-light);font-style:italic;padding-top:8px;border-top:1px solid var(--border);margin-top:8px}
+.review-item .review-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+@media(max-width:600px){.reg-card,.question-card,.results-card{padding:28px}.stats-grid{grid-template-columns:1fr}.reg-card h1{font-size:24px}.question-card{padding:24px}}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+<header class="test-header">
+<div class="logo">📚 <span>TULUA</span> English with Prof. FOUAD</div>
+<div class="timer" id="timer">⏱️ 00:00</div>
+</header>
+<div class="container">
+<div id="phase-reg">
+<div class="reg-card">
+<h1>Find Your English Level</h1>
+<p class="subtitle">Find your level from A1 to C2. The test adapts to your answers, so most people finish in eight to fifteen minutes.</p>
+<div class="badges">
+<span class="badge">🎯 Adapts to your level</span>
+<span class="badge">⚡ Instant result</span>
+<span class="badge">📖 Answers explained</span>
+<span class="badge">📄 Includes short reading texts</span>
+</div>
+<div class="level-badges">
+<span class="level-badge lb-a1">A1</span><span class="level-badge lb-a2">A2</span><span class="level-badge lb-b1">B1</span>
+<span class="level-badge lb-b2">B2</span><span class="level-badge lb-c1">C1</span><span class="level-badge lb-c2">C2</span>
+</div>
+<div class="form-group"><label>Full name</label><input type="text" id="fullName" placeholder="Please enter your full name."></div>
+<div class="form-group"><label>Email</label><input type="email" id="email" placeholder="Please enter a valid email."></div>
+<div class="form-group"><label>Academic level</label><input type="text" id="academicLevel" placeholder="e.g. 3ac, Tc, 1bac, 2bac..."><p class="hint">Helps Prof. FOUAD recommend the right class for you.</p></div>
+<div class="form-group"><label>School name</label><input type="text" id="schoolName" placeholder="Please enter your school name."><p class="hint">Optional, but helpful for follow-up.</p></div>
+<label class="checkbox-group"><input type="checkbox" id="youngLearner"><div><strong>Young learner mode (ages 07-12)</strong><span>Same test, with questions about school, hobbies and family instead of adult topics.</span></div></label>
+<button class="btn" onclick="startTest()">Start Test →</button>
+<p class="disclaimer">An indicative placement based on grammar and vocabulary, not an official CEFR certificate.</p>
+</div>
+</div>
+<div id="phase-question" class="question-card">
+<div class="question-meta"><span class="question-number" id="qNumber">Question 1</span><span class="question-level level-b1" id="qLevel">B1</span></div>
+<div class="passage-box" id="passageBox" style="display:none"></div>
+<div class="question-text" id="qText"></div>
+<div class="options" id="options"></div>
+<div class="nav-buttons"><button class="btn" id="nextBtn" onclick="nextQuestion()">Next →</button></div>
+</div>
+<div id="phase-results" class="results-card">
+<div class="result-badge result-b1" id="resultBadge">B1</div>
+<h2 id="resultTitle">Your level is B1</h2>
+<p class="level-name" id="resultSubtitle">Pre-intermediate</p>
+<div class="stats-grid">
+<div class="stat-box"><div class="stat-value" id="statCorrect">0</div><div class="stat-label">Correct</div></div>
+<div class="stat-box"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Questions</div></div>
+<div class="stat-box"><div class="stat-value" id="statTime">0:00</div><div class="stat-label">Time</div></div>
+</div>
+<div class="breakdown"><h3>Performance by Level</h3><div id="breakdownList"></div></div>
+<div class="review-section"><h3>Answer Review</h3><div id="reviewList"></div></div>
+<button class="btn" style="margin-top:32px" onclick="location.reload()">🔄 Retake Test</button><br><br>
+<a href="index.html" style="color:var(--primary);font-weight:600;text-decoration:none">← Back to Home</a>
+</div>
+</div>
+<script>
+const questionBank = {
+  "A1": [{"text": "I _____ a student.", "options": ["am", "is", "are", "be"], "correct": 0, "explanation": "We use 'am' with the subject 'I'."}, {"text": "What is the opposite of 'hot'?", "options": ["warm", "cold", "sunny", "wet"], "correct": 1, "explanation": "'Cold' is the direct opposite of 'hot'."}, {"text": "Which sentence is correct?", "options": ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."], "correct": 2, "explanation": "For third person negative: subject + doesn't + base verb."}, {"text": "I have two _____ and one _____.", "options": ["brothers / sister", "brother / sisters", "brothers / sisters", "brother / sister"], "correct": 0, "explanation": "'Two' requires plural; 'one' requires singular."}, {"text": "I live _____ London.", "options": ["on", "at", "in", "to"], "correct": 2, "explanation": "We use 'in' for cities."}, {"text": "It's half _____ twelve.", "options": ["to", "past", "for", "after"], "correct": 1, "explanation": "'Half past twelve' = 12:30."}, {"text": "I have _____ apple.", "options": ["a", "an", "the", "—"], "correct": 1, "explanation": "'An' before vowel sounds."}, {"text": "She _____ tennis every Saturday.", "options": ["play", "plays", "playing", "is play"], "correct": 1, "explanation": "Present simple, third person adds -s."}, {"text": "There _____ many people at the party.", "options": ["is", "are", "was", "be"], "correct": 1, "explanation": "'Many people' is plural = 'are'."}, {"text": "What is the past simple of 'go'?", "options": ["goed", "went", "gone", "going"], "correct": 1, "explanation": "'Went' is the irregular past of 'go'."}, {"text": "Can you _____ me your pen?", "options": ["borrow", "lend", "rent", "hire"], "correct": 1, "explanation": "'Lend' = give temporarily."}, {"text": "How are you? → _____", "options": ["I'm 25.", "I'm fine, thanks.", "I'm a teacher.", "I'm from Spain."], "correct": 1, "explanation": "Standard response to 'How are you?'"}, {"text": "I don't have _____ money.", "options": ["some", "any", "a", "the"], "correct": 1, "explanation": "In negatives, use 'any' not 'some'."}, {"text": "The book is _____ the table.", "options": ["in", "on", "at", "under"], "correct": 1, "explanation": "Books go 'on' tables."}, {"text": "_____ you like pizza?", "options": ["Do", "Does", "Are", "Is"], "correct": 0, "explanation": "'You' takes 'do' in questions."}, {"text": "What day comes after Monday?", "options": ["Sunday", "Tuesday", "Wednesday", "Friday"], "correct": 1, "explanation": "Tuesday follows Monday."}, {"text": "I _____ to the gym yesterday.", "options": ["go", "goes", "went", "going"], "correct": 2, "explanation": "'Yesterday' = past simple. 'Went' is past of 'go'."}, {"text": "She _____ from France.", "options": ["is", "are", "am", "be"], "correct": 0, "explanation": "'She' takes 'is'."}, {"text": "One child, two _____", "options": ["childs", "children", "childes", "child"], "correct": 1, "explanation": "'Children' is the irregular plural."}, {"text": "I _____ like coffee. I prefer tea.", "options": ["no", "not", "don't", "doesn't"], "correct": 2, "explanation": "'I don't like' = subject + don't + verb."}], "A2": [{"text": "I _____ to the cinema last night.", "options": ["go", "went", "gone", "going"], "correct": 1, "explanation": "'Last night' = past simple. 'Went' is past of 'go'."}, {"text": "The weather was terrible, _____ we stayed inside.", "options": ["because", "so", "but", "although"], "correct": 1, "explanation": "'So' shows result. Bad weather caused staying inside."}, {"text": "She _____ in London for three years now.", "options": ["lives", "is living", "has lived", "lived"], "correct": 2, "explanation": "'For three years now' = present perfect."}, {"text": "If it rains tomorrow, I _____ at home.", "options": ["stay", "will stay", "stayed", "would stay"], "correct": 1, "explanation": "First conditional: If + present, will + verb."}, {"passage": "Maria is 25 years old. She works in a small cafe near the beach. Every morning, she wakes up at 6 o'clock and walks to work. She loves her job because she meets interesting people from all over the world.", "text": "Why does Maria like her job?", "options": ["Because she lives near the beach.", "Because she meets interesting people.", "Because she wakes up early.", "Because the cafe is small."], "correct": 1, "explanation": "The text says she loves her job because she meets interesting people."}, {"text": "This is the _____ book I've ever read.", "options": ["more interesting", "most interesting", "interestinger", "interestingest"], "correct": 1, "explanation": "Superlative of long adjectives: 'the most + adjective'."}, {"text": "I _____ my keys. I can't find them anywhere.", "options": ["lost", "have lost", "am losing", "was losing"], "correct": 1, "explanation": "Present perfect for past action with present relevance."}, {"text": "_____ you ever _____ to Paris?", "options": ["Did / go", "Have / been", "Are / going", "Do / go"], "correct": 1, "explanation": "Present perfect for life experiences."}, {"text": "She speaks English _____ than her brother.", "options": ["more fluent", "fluenter", "more fluently", "fluentlier"], "correct": 2, "explanation": "Comparative adverb: 'more + adverb'."}, {"text": "While I _____ TV, someone knocked on the door.", "options": ["watched", "was watching", "have watched", "am watching"], "correct": 1, "explanation": "Past continuous for action in progress when interrupted."}, {"text": "You _____ smoke in here. It's forbidden.", "options": ["don't have to", "mustn't", "needn't", "haven't to"], "correct": 1, "explanation": "'Mustn't' = prohibition. 'Don't have to' = no obligation."}, {"text": "I'm looking forward _____ you again.", "options": ["see", "to see", "seeing", "to seeing"], "correct": 3, "explanation": "'Look forward to' + gerund (to is a preposition)."}, {"text": "The movie was _____ boring _____ I fell asleep.", "options": ["so / that", "such / that", "too / to", "very / that"], "correct": 0, "explanation": "'So + adjective + that' shows result."}, {"text": "I'd rather _____ at home tonight.", "options": ["stay", "to stay", "staying", "stayed"], "correct": 0, "explanation": "'Would rather' + base verb (no to)."}, {"text": "This car is _____ than that one.", "options": ["more cheaper", "cheaper", "more cheap", "cheapest"], "correct": 1, "explanation": "Comparative of short adjectives: add -er."}, {"text": "She asked me _____ I wanted to go for dinner.", "options": ["that", "if", "what", "which"], "correct": 1, "explanation": "Indirect yes/no questions use 'if' or 'whether'."}, {"text": "I'm not very good _____ maths.", "options": ["in", "at", "on", "with"], "correct": 1, "explanation": "'Good at' is the correct collocation."}, {"text": "He _____ his leg while he was skiing.", "options": ["breaks", "broke", "has broken", "was breaking"], "correct": 1, "explanation": "Past simple for completed action in the past."}, {"text": "The train _____ at 9:15 every morning.", "options": ["is leaving", "leaves", "left", "will leave"], "correct": 1, "explanation": "Present simple for fixed timetables."}, {"text": "I need to buy _____ new shoes. Mine are old.", "options": ["a", "some", "any", "the"], "correct": 1, "explanation": "'Some' with plural countable nouns in affirmative sentences."}], "B1": [{"text": "If I _____ more money, I _____ a new car.", "options": ["have / will buy", "had / would buy", "have / would buy", "had / will buy"], "correct": 1, "explanation": "Second conditional: If + past simple, would + base verb."}, {"text": "I need to _____ early tomorrow for my flight.", "options": ["get up", "get on", "get over", "get rid of"], "correct": 0, "explanation": "'Get up' = wake up and rise from bed."}, {"text": "By the time we arrived, the film _____.", "options": ["already started", "has already started", "had already started", "was already starting"], "correct": 2, "explanation": "Past perfect for action completed before another past action."}, {"passage": "The ancient city of Petra, located in Jordan, was carved directly into pink sandstone cliffs over 2,000 years ago. Once a thriving trading hub, it was gradually abandoned after earthquakes damaged its water system. Rediscovered by a Swiss explorer in 1812, Petra is now one of the most visited archaeological sites in the world.", "text": "Why was Petra abandoned?", "options": ["Trading routes changed.", "Earthquakes damaged the water system.", "It was rediscovered by a Swiss explorer.", "The sandstone cliffs eroded."], "correct": 1, "explanation": "The text states it was abandoned after earthquakes damaged its water system."}, {"text": "I wish I _____ harder for my exams.", "options": ["study", "studied", "had studied", "would study"], "correct": 2, "explanation": "'Wish + past perfect' expresses regret about a past action."}, {"text": "The new software is _____ user-friendly _____ the old version.", "options": ["more / than", "most / than", "more / as", "most / as"], "correct": 0, "explanation": "Comparative: 'more + adjective + than' for long adjectives."}, {"text": "You _____ have told me you were coming! I would have prepared dinner.", "options": ["should", "must", "can't", "needn't"], "correct": 0, "explanation": "'Should have + past participle' = criticism of a past action."}, {"text": "Despite _____ late, we managed to catch the train.", "options": ["be", "being", "to be", "been"], "correct": 1, "explanation": "'Despite' is a preposition followed by a gerund."}, {"text": "The report _____ by the end of next week.", "options": ["will finish", "will be finished", "is finishing", "finishes"], "correct": 1, "explanation": "Future passive: 'will be + past participle'."}, {"text": "I can't stand _____ in long queues.", "options": ["wait", "to wait", "waiting", "waited"], "correct": 2, "explanation": "'Can't stand' is followed by a gerund."}, {"text": "She's the woman _____ son won the competition.", "options": ["who", "which", "whose", "whom"], "correct": 2, "explanation": "'Whose' is the possessive relative pronoun."}, {"text": "If only I _____ then what I know now!", "options": ["knew", "know", "had known", "would know"], "correct": 2, "explanation": "'If only + past perfect' expresses regret about the past."}, {"text": "The company is _____ for new staff at the moment.", "options": ["looking", "searching", "advertising", "applying"], "correct": 2, "explanation": "'Advertising for' = publicly seeking."}, {"text": "I'd prefer _____ at home rather than go out.", "options": ["stay", "to stay", "staying", "stayed"], "correct": 1, "explanation": "'Would prefer to + verb' is the standard structure."}, {"text": "The project _____ by a team of international experts.", "options": ["is being developed", "develops", "is developing", "has been developing"], "correct": 0, "explanation": "Present continuous passive: 'is being + past participle'."}, {"text": "I'm not used _____ up so early.", "options": ["to get", "to getting", "getting", "get"], "correct": 1, "explanation": "'Be used to' (accustomed to) + gerund. The 'to' is a preposition."}, {"text": "He denied _____ the money.", "options": ["steal", "to steal", "stealing", "stolen"], "correct": 2, "explanation": "'Deny' is followed by a gerund."}, {"text": "It's high time we _____ a decision.", "options": ["make", "made", "have made", "will make"], "correct": 1, "explanation": "'It's high time' + past simple expresses urgency about the present."}, {"text": "The more you practise, _____ you'll become.", "options": ["the more confident", "more confident", "the most confident", "confident"], "correct": 0, "explanation": "'The + comparative, the + comparative' structure."}, {"text": "She suggested _____ for a walk.", "options": ["go", "to go", "going", "gone"], "correct": 2, "explanation": "'Suggest' is followed by a gerund."}], "B2": [{"text": "Not only _____ late, but he also forgot to bring the documents.", "options": ["he arrived", "did he arrive", "he did arrive", "arrived he"], "correct": 1, "explanation": "Inversion after negative adverbials: 'Not only' + auxiliary + subject + verb."}, {"text": "The company decided to _____ the old factory and build modern apartments instead.", "options": ["renovate", "demolish", "restore", "maintain"], "correct": 1, "explanation": "'Demolish' means to destroy/tear down a building."}, {"text": "She _____ have taken the job if she had known about the long hours.", "options": ["mustn't", "wouldn't", "shouldn't", "couldn't"], "correct": 2, "explanation": "'Shouldn't have + past participle' expresses regret about a past action."}, {"passage": "While artificial intelligence has revolutionised industries from healthcare to finance, ethicists warn that unchecked development could exacerbate inequality. The key challenge, argues Dr. Elena Voss, is ensuring that AI systems are trained on diverse datasets that represent global populations, rather than reflecting the biases of their predominantly Western creators.", "text": "What is Dr. Voss's main concern?", "options": ["AI is replacing human workers.", "AI development is too slow.", "AI systems may reflect Western biases.", "AI is too expensive for developing countries."], "correct": 2, "explanation": "Dr. Voss argues AI should be trained on diverse datasets rather than reflecting Western biases."}, {"text": "Despite _____ numerous times, he refused to acknowledge his mistake.", "options": ["having told", "being told", "telling", "to be told"], "correct": 1, "explanation": "'Despite + being told' uses the passive gerund because 'he' receives the action."}, {"text": "The proposal was met with _____ opposition from the local community.", "options": ["sheer", "sheerly", "sheerness", "sheerful"], "correct": 0, "explanation": "'Sheer' is an adjective meaning complete/utter."}, {"text": "I'd sooner _____ home than stay at this awful party.", "options": ["go", "to go", "going", "went"], "correct": 0, "explanation": "'Would sooner' + base form of the verb, similar to 'would rather'."}, {"text": "Under no circumstances _____ the building during a fire alarm.", "options": ["you should enter", "should you enter", "you enter", "enter you"], "correct": 1, "explanation": "'Under no circumstances' triggers subject-auxiliary inversion."}, {"text": "The novel is said _____ into over forty languages.", "options": ["to translate", "to be translated", "to have been translated", "being translated"], "correct": 2, "explanation": "'Is said to have been translated' = present perfect passive infinitive."}, {"text": "Had I known about the delay, I _____ for the earlier train.", "options": ["would wait", "would have waited", "had waited", "will wait"], "correct": 1, "explanation": "Third conditional with inversion: 'Had I known' = 'If I had known'."}, {"text": "The manager insisted that the report _____ by Friday.", "options": ["is finished", "be finished", "was finished", "has been finished"], "correct": 1, "explanation": "'Insist' in subjunctive mood uses base form: '(should) be finished'."}, {"text": "She's _____ a successful career _____ she rarely sees her family.", "options": ["so / that", "such / that", "too / to", "enough / to"], "correct": 1, "explanation": "'Such + a/an + adjective + noun + that'."}, {"text": "The suspect is believed _____ the crime alone.", "options": ["to commit", "to have committed", "committing", "having committed"], "correct": 1, "explanation": "'Is believed to have committed' = present perfect infinitive."}, {"text": "Little _____ that it would be their last meeting.", "options": ["they knew", "did they know", "knew they", "they did know"], "correct": 1, "explanation": "'Little' as a negative adverbial triggers inversion."}, {"text": "The new policy, _____ by most employees, will be implemented next month.", "options": ["opposing", "opposed", "having opposed", "being opposed"], "correct": 1, "explanation": "'Opposed by' = past participle in a reduced relative clause."}, {"text": "I'd rather you _____ so much noise. I'm trying to concentrate.", "options": ["don't make", "didn't make", "hadn't made", "wouldn't make"], "correct": 1, "explanation": "'Would rather + subject + past simple' expresses a preference about someone else's present/future action."}, {"text": "Scarcely _____ the house when the phone rang.", "options": ["she had entered", "had she entered", "she entered", "did she enter"], "correct": 1, "explanation": "'Scarcely...when' triggers inversion and requires past perfect."}, {"text": "The investigation revealed that the data _____ manipulated before the audit.", "options": ["had been", "has been", "was being", "would be"], "correct": 0, "explanation": "Past perfect passive: the manipulation happened before the audit."}, {"text": "It was only after the meeting _____ I realised my mistake.", "options": ["that", "when", "which", "where"], "correct": 0, "explanation": "'It was...that' is a cleft sentence structure used for emphasis."}, {"text": "The CEO, together with his advisors, _____ attending the conference.", "options": ["are", "is", "were", "have been"], "correct": 1, "explanation": "The subject is 'The CEO' (singular). Phrases like 'together with' don't change the subject number."}], "C1": [{"text": "Had the negotiations gone smoothly, the deal _____ by now.", "options": ["gone / would have been signed", "gone / would be signed", "been going / will be signed", "going / would have signed"], "correct": 0, "explanation": "Third conditional inversion: 'Had + subject + past participle' = 'If + subject + had + past participle'."}, {"text": "The politician's speech was full of _____, carefully avoiding any concrete commitments.", "options": ["eloquence", "rhetoric", "platitudes", "verbosity"], "correct": 2, "explanation": "'Platitudes' are flat, dull statements that avoid real substance."}, {"text": "Rarely _____ such a profound impact on public policy as this report has.", "options": ["a study had", "had a study had", "has a study had", "a study has had"], "correct": 2, "explanation": "Inversion with 'Rarely': auxiliary + subject + main verb. Present perfect matches 'as this report has'."}, {"passage": "The proliferation of remote work has precipitated what urban planners term 'the doughnut effect' — a hollowing out of city centres as professionals migrate to peripheral regions. While this exodus has revitalised some suburban economies, it has simultaneously strained infrastructure ill-equipped for sudden population surges and left commercial real estate in precarious positions.", "text": "What does the 'doughnut effect' refer to?", "options": ["Increased traffic in city centres.", "The revitalisation of suburban economies.", "The emptying of city centres as workers move away.", "The collapse of commercial real estate prices."], "correct": 2, "explanation": "The text defines it as 'a hollowing out of city centres as professionals migrate to peripheral regions'."}, {"text": "The manager was _____ for his handling of the crisis, with many calling for his resignation.", "options": ["commended", "castigated", "eulogised", "extolled"], "correct": 1, "explanation": "'Castigated' means severely criticised. The context (calls for resignation) indicates negative judgement."}, {"text": "Not until the evidence was presented _____ the jury reach its verdict.", "options": ["did", "had", "has", "would"], "correct": 0, "explanation": "'Not until' triggers subject-auxiliary inversion. Past simple 'did' matches the past tense context."}, {"text": "Were the allegations _____ true, the minister would have no choice but to resign.", "options": ["to prove", "proving", "proven", "prove"], "correct": 2, "explanation": "'Were...proven' is a subjunctive passive construction. 'Proven' = past participle."}, {"text": "Seldom _____ such a comprehensive analysis of the data.", "options": ["we have seen", "have we seen", "did we see", "we saw"], "correct": 1, "explanation": "'Seldom' triggers inversion. Present perfect 'have we seen' is appropriate for experience up to now."}, {"text": "The treaty, _____ by all member states, came into force last month.", "options": ["having ratified", "ratifying", "having been ratified", "ratified"], "correct": 2, "explanation": "'Having been ratified' = perfect passive participle. The treaty received the ratification before coming into force."}, {"text": "But for his quick thinking, the accident _____ much worse.", "options": ["would be", "would have been", "had been", "will be"], "correct": 1, "explanation": "'But for' = 'If it had not been for'. Third conditional result: would have + past participle."}, {"text": "No sooner _____ the announcement _____ the share price plummeted.", "options": ["had / made", "had / been made", "was / made", "did / make"], "correct": 1, "explanation": "'No sooner...than' triggers inversion and requires past perfect. Passive: 'had the announcement been made'."}, {"text": "The philosopher's argument, while _____ compelling, ultimately rests on a false premise.", "options": ["superficially", "superficial", "superficialness", "superficiallyness"], "correct": 0, "explanation": "'Superficially' is an adverb modifying the adjective 'compelling'."}, {"text": "It is imperative that the report _____ submitted before the deadline.", "options": ["is", "be", "was", "has been"], "correct": 1, "explanation": "'Imperative' triggers the subjunctive mood: base form of the verb without 'to'."}, {"text": "So complex _____ the problem that no simple solution exists.", "options": ["is", "was", "has been", "had been"], "correct": 0, "explanation": "'So + adjective' at the beginning triggers inversion: 'So complex is the problem...'"}, {"text": "The historian's thesis, _____ by decades of archival research, challenges conventional wisdom.", "options": ["underpinned", "underpinning", "having underpinned", "being underpinned"], "correct": 0, "explanation": "'Underpinned by' = past participle in a reduced relative clause. The thesis receives the underpinning."}, {"text": "Had we _____ the risks more thoroughly, we might have avoided this catastrophe.", "options": ["assessed", "have assessed", "been assessing", "had assessed"], "correct": 0, "explanation": "Inversion: 'Had we assessed' = 'If we had assessed'. Past participle after 'had'."}, {"text": "The ambassador denied that any negotiations _____ place.", "options": ["had taken", "have taken", "took", "were taking"], "correct": 0, "explanation": "Past perfect in reported speech. The ambassador denied (past) that negotiations had taken place (past before past)."}, {"text": "The novel's protagonist is a(n) _____ figure, simultaneously admirable and deeply flawed.", "options": ["ambiguous", "ambiguity", "ambiguously", "unambiguous"], "correct": 0, "explanation": "'Ambiguous' is an adjective modifying 'figure'. The context suggests duality (admirable + flawed)."}, {"text": "Were the situation _____ dire, we would not need to take such drastic measures.", "options": ["less", "least", "more less", "lesser"], "correct": 0, "explanation": "'Were the situation less dire' = 'If the situation were less dire'. Comparative with subjunctive inversion."}, {"text": "Only after the report was published _____ the full extent of the damage.", "options": ["we understood", "did we understand", "had we understood", "we understand"], "correct": 1, "explanation": "'Only after' triggers inversion. Past simple 'did we understand' matches the past context."}], "C2": [{"text": "The critic found the novel's prose both _____ and _____, marvelling at its linguistic dexterity.", "options": ["abstruse / recondite", "pedestrian / prosaic", "meretricious / tawdry", "lucid / perspicuous"], "correct": 0, "explanation": "'Abstruse' and 'recondite' both mean difficult to understand, obscure — fitting for linguistic dexterity that challenges the reader."}, {"text": "Were it not for the timely intervention of the mediator, the dispute _____ into a full-blown international crisis.", "options": ["would escalate", "would have escalated", "had escalated", "will have escalated"], "correct": 1, "explanation": "'Were it not for' is a subjunctive/third conditional structure. The result requires 'would have + past participle'."}, {"text": "His argument, while superficially plausible, was undermined by its reliance on _____ reasoning.", "options": ["specious", "speciousness", "speciously", "speciousful"], "correct": 0, "explanation": "'Specious' is an adjective meaning superficially plausible but actually wrong. It modifies 'reasoning'."}, {"passage": "The ontological argument for the existence of God, first articulated by Anselm of Canterbury in the eleventh century, posits that because we can conceive of a being than which nothing greater can be thought, such a being must exist in reality as well as in the understanding. Critics, most notably Kant, have challenged this by distinguishing between existential and predicative uses of 'is', arguing that existence is not a predicate that adds to the greatness of a concept.", "text": "What is Kant's main objection to Anselm's argument?", "options": ["We cannot conceive of a perfect being.", "Existence is not a predicate that adds greatness.", "God does not exist in reality.", "The argument is too old to be valid."], "correct": 1, "explanation": "Kant argues that 'existence is not a predicate that adds to the greatness of a concept' — challenging Anselm's claim that existing-in-reality makes God greater."}, {"text": "The diplomat's remarks, though ostensibly _____, were in fact a carefully veiled threat.", "options": ["bellicose", "conciliatory", "peremptory", "vituperative"], "correct": 1, "explanation": "'Conciliatory' means intended to reduce conflict/peacemaking. The contrast suggests the surface appearance was friendly."}, {"text": "Had she but known the consequences, she _____ so rash a course of action.", "options": ["would never take", "would never have taken", "had never taken", "never took"], "correct": 1, "explanation": "Third conditional with inversion 'Had she but known' = 'If she had known'. Result: 'would never have taken'."}, {"text": "The judge's ruling was predicated on a(n) _____ interpretation of the statute.", "options": ["literal", "literally", "literalness", "literalistic"], "correct": 0, "explanation": "'Literal' is an adjective modifying 'interpretation'. The context suggests a strict, word-for-word reading."}, {"text": "So intricate _____ the mechanism that even experts struggle to comprehend it fully.", "options": ["is", "was", "has been", "had been"], "correct": 0, "explanation": "'So + adjective' at the beginning triggers inversion. Present tense 'is' for a general truth."}, {"text": "The scholar's methodology, while _____ rigorous, has been criticised for its lack of reproducibility.", "options": ["undeniably", "undeny", "undeniable", "undeniableness"], "correct": 0, "explanation": "'Undeniably' is an adverb modifying the adjective 'rigorous'."}, {"text": "But that he _____ so young, he would have been appointed chair of the committee.", "options": ["is", "was", "were", "had been"], "correct": 2, "explanation": "'But that' introduces a subjunctive clause. 'Were' is used for hypothetical present/future situations."}, {"text": "The philosopher contended that ethical behaviour is not _____ but rather cultivated through reasoned deliberation.", "options": ["innate", "innately", "innateness", "innativity"], "correct": 0, "explanation": "'Innate' is an adjective meaning inborn/natural. It contrasts with 'cultivated' (learned/developed)."}, {"text": "The CEO's resignation, _____ by months of speculation, was nonetheless unexpected in its timing.", "options": ["having preceded", "preceding", "preceded", "having been preceded"], "correct": 3, "explanation": "'Having been preceded' = perfect passive participle. The resignation received the preceding speculation."}, {"text": "Were the evidence _____ conclusive, the defendant would have been found guilty.", "options": ["more", "most", "as", "so"], "correct": 0, "explanation": "'Were the evidence more conclusive' = 'If the evidence were more conclusive'. Comparative with subjunctive inversion."}, {"text": "The treatise represents a(n) _____ attempt to reconcile two fundamentally incompatible philosophical traditions.", "options": ["quixotic", "quixotically", "quixoticness", "quixotism"], "correct": 0, "explanation": "'Quixotic' is an adjective meaning idealistic but impractical — fitting for an impossible reconciliation."}, {"text": "Had the committee _____ the proposal more thoroughly, they might have identified its fatal flaw.", "options": ["scrutinised", "have scrutinised", "been scrutinising", "had scrutinised"], "correct": 0, "explanation": "Inversion: 'Had the committee scrutinised' = 'If the committee had scrutinised'. Past participle after 'had'."}, {"text": "The playwright's later works are characterised by a(n) _____ ambiguity that defies straightforward interpretation.", "options": ["deliberate", "deliberately", "deliberateness", "undeliberate"], "correct": 0, "explanation": "'Deliberate' is an adjective modifying 'ambiguity'. The context suggests intentional complexity."}, {"text": "It is not so much the conclusion itself _____ the reasoning behind it that warrants scrutiny.", "options": ["as", "that", "but", "than"], "correct": 0, "explanation": "'Not so much...as' is a correlative conjunction structure meaning 'rather than'."}, {"text": "The historian's account, though _____ in its detail, ultimately fails to provide a coherent narrative.", "options": ["exhaustive", "exhaustively", "exhaustiveness", "exhausted"], "correct": 0, "explanation": "'Exhaustive' is an adjective meaning comprehensive/thorough. It modifies the implied noun (account/detail)."}, {"text": "Only by _____ the underlying assumptions can we hope to arrive at a genuinely novel solution.", "options": ["challenge", "challenging", "having challenged", "to challenge"], "correct": 1, "explanation": "'Only by' is followed by a gerund. 'By challenging' = through the act of challenging."}, {"text": "The critic dismissed the film as _____ entertainment, devoid of any artistic merit.", "options": ["meretricious", "meretriciously", "meretriciousness", "unmeretricious"], "correct": 0, "explanation": "'Meretricious' is an adjective meaning superficially attractive but lacking real value. It modifies 'entertainment'."}]};
+
+let currentQ = 0;
+let answers = [];
+let startTime = null;
+let timerInterval = null;
+let selectedQuestions = [];
+let userInfo = {};
+const levels = ['A1','A2','B1','B2','C1','C2'];
+const levelNames = {'A1':'Beginner','A2':'Elementary','B1':'Pre-intermediate','B2':'Upper-intermediate','C1':'Advanced','C2':'Proficiency'};
+const levelColors = {'A1':'#10b981','A2':'#f59e0b','B1':'#3b82f6','B2':'#ec4899','C1':'#8b5cf6','C2':'#ef4444'};
+
+function startTest() {
+    var name = document.getElementById('fullName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var academicLevel = document.getElementById('academicLevel').value.trim();
+    var schoolName = document.getElementById('schoolName').value.trim();
+    var youngLearner = document.getElementById('youngLearner').checked;
+    if (!name || !email || !academicLevel) { alert('Please fill in all required fields.'); return; }
+    userInfo = {name:name, email:email, academicLevel:academicLevel, schoolName:schoolName, youngLearner:youngLearner};
+    selectedQuestions = buildAdaptiveQueue();
+    answers = new Array(selectedQuestions.length).fill(null);
+    document.getElementById('phase-reg').style.display = 'none';
+    document.getElementById('phase-question').style.display = 'block';
+    startTime = Date.now();
+    timerInterval = setInterval(updateTimer, 1000);
+    renderQuestion(0);
+}
+
+function buildAdaptiveQueue() {
+    var queue = [];
+    var used = new Set();
+    var levelIdx = 2;
+    var totalQuestions = 0;
+    var maxQuestions = 24;
+    while (totalQuestions < maxQuestions) {
+        var level = levels[levelIdx];
+        var levelQs = questionBank[level];
+        var qIdx;
+        var attempts = 0;
+        do { qIdx = Math.floor(Math.random() * levelQs.length); attempts++; }
+        while (used.has(level + '-' + qIdx) && attempts < 50);
+        if (attempts >= 50) {
+            if (levelIdx < 5) levelIdx++;
+            else if (levelIdx > 0) levelIdx--;
+            else break;
+            continue;
+        }
+        used.add(level + '-' + qIdx);
+        var q = levelQs[qIdx];
+        queue.push({
+            text: q.text,
+            options: q.options,
+            correct: q.correct,
+            explanation: q.explanation,
+            passage: q.passage || null,
+            level: level,
+            globalIdx: totalQuestions
+        });
+        totalQuestions++;
+        if (totalQuestions % 4 === 0 && levelIdx < 5) levelIdx++;
+        else if (totalQuestions % 4 === 2 && levelIdx > 0) levelIdx--;
+    }
+    return queue;
+}
+
+function updateTimer() {
+    var elapsed = Math.floor((Date.now() - startTime) / 1000);
+    var mins = Math.floor(elapsed / 60);
+    var secs = elapsed % 60;
+    var timerEl = document.getElementById('timer');
+    timerEl.textContent = '⏱️ ' + mins.toString().padStart(2,'0') + ':' + secs.toString().padStart(2,'0');
+    if (elapsed > 600) timerEl.classList.add('warning');
+}
+
+function renderQuestion(idx) {
+    currentQ = idx;
+    var q = selectedQuestions[idx];
+    document.getElementById('qNumber').textContent = 'Question ' + (idx + 1) + ' of ' + selectedQuestions.length;
+    document.getElementById('qLevel').textContent = q.level;
+    document.getElementById('qLevel').className = 'question-level level-' + q.level.toLowerCase();
+    var passageBox = document.getElementById('passageBox');
+    if (q.passage) { passageBox.innerHTML = '<p>' + q.passage + '</p>'; passageBox.style.display = 'block'; }
+    else { passageBox.style.display = 'none'; passageBox.innerHTML = ''; }
+    document.getElementById('qText').textContent = q.text;
+    var optionsDiv = document.getElementById('options');
+    optionsDiv.innerHTML = '';
+    for (var i = 0; i < q.options.length; i++) {
+        var div = document.createElement('div');
+        div.className = 'option';
+        div.innerHTML = '<div class="option-letter">' + String.fromCharCode(65 + i) + '</div><div>' + q.options[i] + '</div>';
+        div.onclick = (function(ii) { return function() { selectOption(ii); }; })(i);
+        if (answers[idx] === i) div.classList.add('selected');
+        optionsDiv.appendChild(div);
+    }
+    var nextBtn = document.getElementById('nextBtn');
+    nextBtn.textContent = (idx === selectedQuestions.length - 1) ? 'Finish →' : 'Next →';
+    nextBtn.disabled = (answers[idx] === null);
+    var pct = ((idx + 1) / selectedQuestions.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function selectOption(idx) {
+    answers[currentQ] = idx;
+    var opts = document.querySelectorAll('.option');
+    for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('selected', i === idx);
+    document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+    if (answers[currentQ] === null) return;
+    if (currentQ < selectedQuestions.length - 1) renderQuestion(currentQ + 1);
+    else finishTest();
+}
+
+function finishTest() {
+    clearInterval(timerInterval);
+    document.getElementById('phase-question').style.display = 'none';
+    document.getElementById('phase-results').style.display = 'block';
+    document.getElementById('progressBar').style.width = '100%';
+    var correct = 0;
+    var levelStats = {};
+    for (var i = 0; i < levels.length; i++) levelStats[levels[i]] = {correct:0, total:0};
+    for (var i = 0; i < selectedQuestions.length; i++) {
+        var q = selectedQuestions[i];
+        levelStats[q.level].total++;
+        if (answers[i] === q.correct) { correct++; levelStats[q.level].correct++; }
+    }
+    var cefrLevel = 'A1';
+    for (var i = levels.length - 1; i >= 0; i--) {
+        var lvl = levels[i];
+        var s = levelStats[lvl];
+        if (s.total >= 2 && s.correct / s.total >= 0.5) { cefrLevel = lvl; break; }
+    }
+    var totalPct = correct / selectedQuestions.length;
+    if (totalPct >= 0.85 && cefrLevel === 'B1') cefrLevel = 'B2';
+    if (totalPct >= 0.9 && cefrLevel === 'B2') cefrLevel = 'C1';
+    var badge = document.getElementById('resultBadge');
+    badge.textContent = cefrLevel;
+    badge.className = 'result-badge result-' + cefrLevel.toLowerCase();
+    document.getElementById('resultTitle').textContent = 'Your level is ' + cefrLevel;
+    document.getElementById('resultSubtitle').textContent = levelNames[cefrLevel];
+    document.getElementById('statCorrect').textContent = correct;
+    document.getElementById('statTotal').textContent = selectedQuestions.length;
+    var elapsed = Math.floor((Date.now() - startTime) / 1000);
+    var mins = Math.floor(elapsed / 60);
+    var secs = elapsed % 60;
+    document.getElementById('statTime').textContent = mins + ':' + secs.toString().padStart(2,'0');
+    var breakdownList = document.getElementById('breakdownList');
+    breakdownList.innerHTML = '';
+    for (var i = 0; i < levels.length; i++) {
+        var level = levels[i];
+        var s = levelStats[level];
+        if (s.total === 0) continue;
+        var p = Math.round((s.correct / s.total) * 100);
+        var item = document.createElement('div');
+        item.className = 'breakdown-item';
+        item.innerHTML = '<div><strong>' + level + '</strong> — ' + s.correct + '/' + s.total + ' correct</div><div style="display:flex;align-items:center;gap:10px"><div class="breakdown-bar"><div class="breakdown-fill" style="width:0%;background:' + levelColors[level] + '"></div></div><span style="font-size:13px;font-weight:600;min-width:36px">' + p + '%</span></div>';
+        breakdownList.appendChild(item);
+    }
+    var reviewList = document.getElementById('reviewList');
+    reviewList.innerHTML = '';
+    for (var i = 0; i < selectedQuestions.length; i++) {
+        var q = selectedQuestions[i];
+        var isCorrect = answers[i] === q.correct;
+        var userAns = answers[i] !== null ? q.options[answers[i]] : 'No answer';
+        var correctAns = q.options[q.correct];
+        var item = document.createElement('div');
+        item.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+        item.innerHTML = '<span class="review-tag" style="background:' + (isCorrect ? '#d1fae5' : '#fee2e2') + ';color:' + (isCorrect ? '#065f46' : '#7f1d1d') + '">' + (isCorrect ? '✓ Correct' : '✗ Wrong') + '</span><div class="review-q">' + (i+1) + '. [' + q.level + '] ' + q.text + '</div><div class="review-ans">Your answer: <strong>' + userAns + '</strong> | Correct: <strong style="color:var(--success)">' + correctAns + '</strong></div><div class="review-expl">💡 ' + q.explanation + '</div>';
+        reviewList.appendChild(item);
+    }
+    setTimeout(function() {
+        var fills = document.querySelectorAll('.breakdown-fill');
+        for (var i = 0; i < fills.length; i++) {
+            var level = levels[i];
+            var s = levelStats[level];
+            if (s.total > 0) fills[i].style.width = Math.round((s.correct / s.total) * 100) + '%';
+        }
+    }, 300);
+
+    // ===== SEND TO GOOGLE SHEETS =====
+    var params = new URLSearchParams();
+    params.append('student-name', userInfo.name || '');
+    params.append('email', userInfo.email || '');
+    params.append('academic-level', userInfo.academicLevel || '');
+    params.append('school-name', userInfo.schoolName || '');
+    params.append('young-learner', userInfo.youngLearner ? 'Yes' : 'No');
+    params.append('final-level', cefrLevel);
+    params.append('score', correct + ' / ' + selectedQuestions.length);
+    params.append('time', document.getElementById('statTime').textContent);
+
+    fetch('https://script.google.com/macros/s/AKfycbyUMki9zq97qjRYkgr2GI9yqEmrY3yiMsNFDE5VXcHCKtedfxrDJsp3VMxGvLU1cD5M/exec', {
+        method: 'POST',
+        body: params,
+        mode: 'no-cors'
+    });
+    // ===== END GOOGLE SHEETS =====
+}
+</script>
+</body>
+</html>

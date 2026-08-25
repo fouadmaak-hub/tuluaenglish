@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Verbs List — TULUA English with Prof. FOUAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --bg: #f8f9fc;
+            --card: #fff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --error: #ef4444;
+            --error-bg: #fee2e2;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span { color: var(--primary); }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+        .breadcrumb {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 24px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .lesson-header {
+            max-width: 900px;
+            margin: 20px auto 0;
+            padding: 0 24px;
+        }
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .lesson-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .lesson-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+        }
+        .section-heading {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-heading .icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .explanation-box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+        .explanation-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .exp-number {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .explanation-box p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .explanation-box strong { color: var(--primary); }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .example-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .example-en {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .example-context {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .exercises-container {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .exercise-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .exercise-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .exercise-q {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .exercise-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .option-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: rgba(233,69,96,0.04);
+        }
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #065f46;
+        }
+        .option-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+        .option-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+        .feedback.wrong {
+            background: var(--error-bg);
+            color: #7f1d1d;
+        }
+        .score-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 32px;
+            text-align: center;
+            color: #fff;
+        }
+        .score-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .score-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .score-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+        .lesson-nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .nav-btn-prev {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .nav-btn-prev:hover { border-color: var(--primary); }
+        .nav-btn-next {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+        }
+        .nav-btn-next:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            .lesson-header h1 { font-size: 24px; }
+            .examples-grid { grid-template-columns: 1fr; }
+            .exercise-options { flex-direction: column; }
+            .option-btn { width: 100%; text-align: left; }
+            .lesson-nav { flex-direction: column; }
+            .nav-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">📚 <span>TULUA</span> English with Prof. FOUAD</div>
+            <div class="header-actions">
+                <a href="../grammar.html" class="btn btn-ghost">← Grammar</a>
+                <a href="../level-test.html" class="btn btn-primary">🎯 Level Test</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> › <a href="../grammar.html">Grammar</a> › <span>Irregular Verbs List</span>
+    </div>
+
+    <div class="lesson-header">
+        <div class="level-badge" style="background: #1a1a2e;">📋 Guide Level</div>
+        <h1>Irregular Verbs List</h1>
+        <p>Learn with clear explanations, real examples, and interactive exercises.</p>
+    </div>
+
+    <div class="content">
+        <div class="section-heading">
+            <div class="icon" style="background: #dbeafe;">📖</div>
+            Explanation
+        </div>
+        
+        <div class="explanation-box">
+            <h3><span class="exp-number">1</span> Most Common Irregular Verbs</h3>
+            <p>Here are the most important irregular verbs for B1-C1 students:<br><br><strong>be - was/were - been</strong><br><strong>begin - began - begun</strong><br><strong>break - broke - broken</strong><br><strong>bring - brought - brought</strong><br><strong>buy - bought - bought</strong><br><strong>choose - chose - chosen</strong><br><strong>come - came - come</strong><br><strong>do - did - done</strong><br><strong>draw - drew - drawn</strong><br><strong>drink - drank - drunk</strong><br><strong>drive - drove - driven</strong><br><strong>eat - ate - eaten</strong><br><strong>fall - fell - fallen</strong><br><strong>feel - felt - felt</strong><br><strong>find - found - found</strong><br><strong>fly - flew - flown</strong><br><strong>forget - forgot - forgotten</strong><br><strong>get - got - got/gotten</strong><br><strong>give - gave - given</strong><br><strong>go - went - gone</strong><br><strong>grow - grew - grown</strong><br><strong>have - had - had</strong><br><strong>hide - hid - hidden</strong><br><strong>hit - hit - hit</strong><br><strong>hold - held - held</strong><br><strong>hurt - hurt - hurt</strong><br><strong>keep - kept - kept</strong><br><strong>know - knew - known</strong><br><strong>lead - led - led</strong><br><strong>leave - left - left</strong><br><strong>lend - lent - lent</strong><br><strong>let - let - let</strong><br><strong>lie - lay - lain</strong><br><strong>lose - lost - lost</strong><br><strong>make - made - made</strong><br><strong>mean - meant - meant</strong><br><strong>meet - met - met</strong><br><strong>pay - paid - paid</strong><br><strong>put - put - put</strong><br><strong>read - read - read</strong><br><strong>ride - rode - ridden</strong><br><strong>ring - rang - rung</strong><br><strong>rise - rose - risen</strong><br><strong>run - ran - run</strong><br><strong>say - said - said</strong><br><strong>see - saw - seen</strong><br><strong>sell - sold - sold</strong><br><strong>send - sent - sent</strong><br><strong>show - showed - shown</strong><br><strong>shut - shut - shut</strong><br><strong>sing - sang - sung</strong><br><strong>sit - sat - sat</strong><br><strong>sleep - slept - slept</strong><br><strong>speak - spoke - spoken</strong><br><strong>spend - spent - spent</strong><br><strong>stand - stood - stood</strong><br><strong>steal - stole - stolen</strong><br><strong>swim - swam - swum</strong><br><strong>take - took - taken</strong><br><strong>teach - taught - taught</strong><br><strong>tell - told - told</strong><br><strong>think - thought - thought</strong><br><strong>throw - threw - thrown</strong><br><strong>understand - understood - understood</strong><br><strong>wake - woke - woken</strong><br><strong>wear - wore - worn</strong><br><strong>win - won - won</strong><br><strong>write - wrote - written</strong></p>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #d1fae5;">💡</div>
+            Examples
+        </div>
+        <div class="examples-grid">
+            
+        <div class="example-card">
+            <div class="example-en">I have eaten breakfast. (eat - ate - eaten)</div>
+            <div class="example-context">Present perfect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">She went to school yesterday. (go - went - gone)</div>
+            <div class="example-context">Past simple</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">He has broken his leg. (break - broke - broken)</div>
+            <div class="example-context">Present perfect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">They have bought a new car. (buy - bought - bought)</div>
+            <div class="example-context">Present perfect</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">I have never driven a car. (drive - drove - driven)</div>
+            <div class="example-context">Present perfect + never</div>
+        </div>
+        <div class="example-card">
+            <div class="example-en">She has written three books. (write - wrote - written)</div>
+            <div class="example-context">Present perfect</div>
+        </div>
+        </div>
+
+        <div class="section-heading">
+            <div class="icon" style="background: #fce7f3;">✏️</div>
+            Exercises
+        </div>
+        <div class="exercises-container">
+            
+        <div class="exercise-item" id="ex-guide-irregular-verbs-0">
+            <div class="exercise-q"><span class="q-num">1</span> I have _____ (eat) breakfast already.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 0, 'eaten', this, 'ate')">ate</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 0, 'eaten', this, 'eaten')">eaten</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 0, 'eaten', this, 'eated')">eated</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 0, 'eaten', this, 'eat')">eat</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-0"></div>
+        </div>
+        <div class="exercise-item" id="ex-guide-irregular-verbs-1">
+            <div class="exercise-q"><span class="q-num">2</span> She _____ (go) to the market yesterday.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 1, 'went', this, 'go')">go</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 1, 'went', this, 'went')">went</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 1, 'went', this, 'gone')">gone</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 1, 'went', this, 'going')">going</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-1"></div>
+        </div>
+        <div class="exercise-item" id="ex-guide-irregular-verbs-2">
+            <div class="exercise-q"><span class="q-num">3</span> He has _____ (break) his phone.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 2, 'broken', this, 'broke')">broke</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 2, 'broken', this, 'broken')">broken</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 2, 'broken', this, 'breaked')">breaked</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 2, 'broken', this, 'break')">break</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-2"></div>
+        </div>
+        <div class="exercise-item" id="ex-guide-irregular-verbs-3">
+            <div class="exercise-q"><span class="q-num">4</span> What is the past participle of 'write'?</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 3, 'written', this, 'wrote')">wrote</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 3, 'written', this, 'written')">written</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 3, 'written', this, 'writed')">writed</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 3, 'written', this, 'write')">write</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-3"></div>
+        </div>
+        <div class="exercise-item" id="ex-guide-irregular-verbs-4">
+            <div class="exercise-q"><span class="q-num">5</span> They have _____ (buy) a new house.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 4, 'bought', this, 'buyed')">buyed</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 4, 'bought', this, 'bought')">bought</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 4, 'bought', this, 'buy')">buy</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 4, 'bought', this, 'buying')">buying</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-4"></div>
+        </div>
+        <div class="exercise-item" id="ex-guide-irregular-verbs-5">
+            <div class="exercise-q"><span class="q-num">6</span> I have never _____ (drive) a car.</div>
+            <div class="exercise-options"><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 5, 'driven', this, 'drove')">drove</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 5, 'driven', this, 'driven')">driven</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 5, 'driven', this, 'drived')">drived</button><button class="option-btn" onclick="checkAnswer('guide-irregular-verbs', 5, 'driven', this, 'drive')">drive</button></div>
+            <div class="feedback" id="fb-guide-irregular-verbs-5"></div>
+        </div>
+            <div class="score-box" id="scoreBox-guide-irregular-verbs" style="display:none;">
+                <h3>Your Score</h3>
+                <div class="score-value" id="scoreValue-guide-irregular-verbs">0/0</div>
+                <div class="score-label">Keep practicing to improve!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lesson-nav">
+        <a href="guide-tenses-overview.html" class="nav-btn nav-btn-prev">← English Tenses Overview</a>
+        <a href="guide-conditionals-summary.html" class="nav-btn nav-btn-next">Conditionals Summary (0, 1, 2, 3, Mixed) →</a>
+    </div>
+
+    <footer>
+        <p>© 2026 TULUA English with Prof. FOUAD — Irregular Verbs List</p>
+        <p style="margin-top:8px; font-size:12px;">Master English grammar step by step</p>
+    </footer>
+
+    <script>
+        var scores = {};
+        var totalQuestions = 6;
+
+        function checkAnswer(lessonId, qIndex, correctAnswer, btnElement, selectedAnswer) {
+            var feedbackEl = document.getElementById('fb-' + lessonId + '-' + qIndex);
+            var itemEl = document.getElementById('ex-' + lessonId + '-' + qIndex);
+            var allBtns = itemEl.querySelectorAll('.option-btn');
+
+            allBtns.forEach(function(b) { b.classList.add('disabled'); });
+
+            if (selectedAnswer === correctAnswer) {
+                btnElement.classList.add('correct');
+                feedbackEl.textContent = '✓ Correct! Well done.';
+                feedbackEl.className = 'feedback show correct';
+                scores[qIndex] = 1;
+            } else {
+                btnElement.classList.add('wrong');
+                feedbackEl.textContent = '✗ Not quite. The correct answer is: ' + correctAnswer;
+                feedbackEl.className = 'feedback show wrong';
+                scores[qIndex] = 0;
+            }
+
+            var correctCount = 0;
+            for (var key in scores) { if (scores[key] === 1) correctCount++; }
+            var scoreBox = document.getElementById('scoreBox-' + lessonId);
+            var scoreValue = document.getElementById('scoreValue-' + lessonId);
+            scoreBox.style.display = 'block';
+            scoreValue.textContent = correctCount + '/' + totalQuestions;
+        }
+    </script>
+</body>
+</html>
